@@ -458,7 +458,7 @@ class ReportAdminAbstract extends AdminAbstract
             $this->session->abbr . '-report-viewer-script',
             plugin_dir_url(__FILE__) . 'asset/js/report-viewer.js',
             [],
-            '1.0.2',
+            '1.0.3',
             true
         );
     }
