@@ -1,0 +1,14 @@
+{
+  "privateFieldsMetadata": {
+    "path": "gravity-private-lesson/build/form/fields_meta.php",
+    "sha256": "8d42236689bd04f67dd854f0980bfd38d8295ef47effd8090028c886122d4020"
+  },
+  "privateFormExport": {
+    "path": "gravity-private-lesson/build/form/private-lesson-autogen.json",
+    "sha256": "c85d61f8589628f6285b4abdafff88941de79cb298a040fbd4fe8b7dcdeebbab"
+  },
+  "groupFormExport": {
+    "path": "gravity-group-lesson/build/form/group-lesson-autogen.json",
+    "sha256": "2ce07507a29894b9f1a65a46bbc4e9ab772d2906992f2ca221552ad5d2eea5e4"
+  }
+}

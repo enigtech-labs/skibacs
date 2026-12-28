@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    PHPUnit configuration for Layer 3 (WordPress database integration) tests.
+
+    These tests require the shared WP test environment. Set it up once with:
+      bash script/setup-wp-tests.sh
+
+    Then run via Composer:
+      cd gravity-group-lesson && composer test:wp
+
+    Or via deploy_lib.sh:
+      run_tests_level3 gravity-group-lesson
+-->
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+    bootstrap="tests/Integration/bootstrap.php"
+    colors="true"
+    verbose="true"
+>
+    <testsuites>
+        <testsuite name="Integration">
+            <directory suffix="Test.php">tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

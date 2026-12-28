@@ -1,0 +1,9 @@
+{
+	"testsEnvironment": false,
+	"port": 8767,
+	"mappings": {
+		"wp-content/plugins/gravity-forms-booking": "./gravity-forms-booking",
+		"wp-content/plugins/gravity-group-lesson": "./gravity-group-lesson",
+		"wp-content/plugins/gravity-private-lesson": "./gravity-private-lesson"
+	}
+}

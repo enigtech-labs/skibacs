@@ -1,0 +1,33 @@
+/*
+ * Private Lesson — green theme overrides for the report MENU
+ * sidebar only (the page-area report viewer keeps the framework's
+ * default colors). Loaded after the framework's report-viewer.css
+ * so the cascade wins.
+ */
+
+/* Time Slot label and helper text — keep neutral; only colorize buttons */
+
+/* Secondary report-action buttons */
+.menu-container .report-buttons .button-secondary,
+.menu-container .report-buttons input[type="submit"].button-secondary {
+    color: #0d7377 !important;
+    border-color: #0d7377 !important;
+    background: #f0f9f9 !important;
+    box-shadow: none !important;
+}
+
+.menu-container .report-buttons .button-secondary:hover,
+.menu-container .report-buttons input[type="submit"].button-secondary:hover,
+.menu-container .report-buttons .button-secondary:focus,
+.menu-container .report-buttons input[type="submit"].button-secondary:focus {
+    color: #fff !important;
+    background: #0d7377 !important;
+    border-color: #054547 !important;
+}
+
+/* Time Slot dropdown focus ring */
+.menu-container select#time_slot:focus {
+    border-color: #0d7377;
+    box-shadow: 0 0 0 1px #0d7377;
+    outline: none;
+}

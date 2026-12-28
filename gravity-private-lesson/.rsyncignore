@@ -1,0 +1,15 @@
+.gitignore
+.archive/
+.tool/
+vendor/
+lib/core/
+script/
+composer.*
+scoper.inc.php
+.*
+phpunit.xml.dist
+phpunit.integration.xml.dist
+tests/
+sample/
+docs/
+

@@ -1,0 +1,219 @@
+/*********************************************
+    Lodge Settings Card
+ *********************************************/
+.settings-card {
+    background: #f3f6fa;
+    border: 1px solid #b8c7e1;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    max-width: 600px;
+    margin: 36px auto 32px auto;
+    padding: 24px 32px 56px 32px; /* extra bottom padding for btns */
+    position: relative;
+}
+.settings-card h2 {
+    margin-top: 0;
+    background: #2271b1;
+    color: #fff;
+    padding: 10px 18px 8px 18px;
+    border-radius: 6px 6px 0 0;
+    font-size: 1.15em;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(34,113,177,0.04);
+}
+.form-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 12px;
+}
+.form-table th,
+.form-table td {
+    border-bottom: 1.5px solid #c7d2ee;
+}
+.form-table tr:first-child th,
+.form-table tr:first-child td {
+    border-top: 1.5px solid #c7d2ee;
+}
+.form-table th {
+    background: #e3eaf8;
+    color: #325090;
+    width: 180px;
+    padding: 10px 12px;
+    border-radius: 4px 0 0 4px;
+    text-align: left;
+    font-weight: 500;
+    vertical-align: top;
+    border-right: 1px solid #b8c7e1;
+}
+.form-table td {
+    background: #f9fafc;
+    color: #223347;
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    vertical-align: top;
+}
+.door-edit-icon {
+    cursor: pointer;
+    margin-left: 8px;
+    color: #2271b1;
+    font-size: 1.12em;
+    vertical-align: middle;
+    text-decoration: none;
+    position: absolute;
+    right: 30px;
+    bottom: 14px;
+}
+.settings-inline-edit input[type="text"],
+.settings-inline-edit input[type="date"],
+.settings-inline-edit textarea {
+    font-size: 1em;
+    border-radius: 3px;
+    padding: 6px 8px;
+    border: 1px solid #b8c7e1;
+    background: #f7fafd;
+}
+.settings-inline-edit textarea {
+    width: 100%;
+    min-height: 80px;
+    margin-top: 4px;
+    resize: vertical;
+}
+.settings-btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+    position: absolute;
+    right: 32px;
+    bottom: 16px;
+    z-index: 2;
+}
+
+/* BUTTON FIXES START HERE */
+.settings-btn-small,
+.settings-btn-row .button,
+.settings-btn-row a.button,
+.settings-btn-row .button-secondary,
+.settings-btn-row a.button-secondary,
+.settings-btn-row .button-primary,
+.settings-btn-row a.button-primary {
+    min-width: 80px;
+    height: 32px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: none;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.03);
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 15px !important;
+    line-height: 1 !important;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0;
+}
+
+.button-primary.settings-btn-small,
+.settings-btn-row .button-primary,
+.settings-btn-row a.button-primary {
+    background: #2271b1;
+    color: #fff;
+    border: none;
+}
+
+.button-secondary.settings-btn-small,
+.settings-btn-row .button-secondary,
+.settings-btn-row a.button-secondary {
+    background: #f5f6f7;
+    color: #34425a;
+    border: 2px solid #546db2 !important;  /* DARKER border */
+    /* For contrast: */
+    box-shadow: 0 1px 2px rgba(85,107,178,0.08);
+}
+.button-secondary.settings-btn-small:hover,
+.settings-btn-row .button-secondary:hover,
+.settings-btn-row a.button-secondary:hover {
+    background: #eaecee;
+    border-color: #384972 !important;
+}
+
+input[type="number"] {
+    max-width: 70px;
+    font-size: 1em;
+    padding: 4px 6px;
+    margin-left: 0;
+}
+
+.door-settings-content.disabled {
+    opacity: 0.48;
+    pointer-events: none;
+    filter: grayscale(10%);
+    user-select: none;
+}
+
+@media (max-width: 600px) {
+    .settings-card { max-width: 100%; padding: 12px 8px 56px 8px; }
+    .form-table th, .form-table td { display: block; width: 100%; border-radius: 4px; }
+    .settings-btn-row { right: 8px; bottom: 8px; flex-direction: column; gap: 8px; }
+}
+
+
+
+
+
+/*********************************************
+    Container for Card Navigation + Content
+ *********************************************/
+.card-container {
+    background: #e7eefa;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(56,88,164,0.07);
+    max-width: 700px;
+    margin: 30px auto 0 auto;
+    padding: 0 0 32px 0;
+    min-height: 500px;
+    position: relative;
+}
+
+.card-tabs {
+    display: flex;
+    border-bottom: 2px solid #b8c7e1;
+    background: #f7fafd;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+}
+
+.card-tab {
+    flex: 1;
+    padding: 18px 0 14px 0;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    color: #3858a4;
+    font-size: 1.05em;
+    letter-spacing: .02em;
+    background: #f7fafd;
+    border: none;
+    outline: none;
+    transition: background .15s, color .15s;
+}
+.card-tab.active {
+    background: #f3f6fa;
+    color: #2271b1;
+    font-weight: bold;
+    border-bottom: 2.5px solid #2271b1;
+}
+
+.card-content {
+    padding: 0 0 0 0;
+}
+.card-content > * {
+    animation: fadeIn .2s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+

@@ -1,0 +1,196 @@
+/* ========== Layout Setup ========== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Main container */
+.report-container {
+    display: flex;
+    flex-direction: column;
+    height: 90vh;
+    box-sizing: border-box;
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* ========== Sticky Top Bar ========== */
+.report-container .table-actions {
+    flex-shrink: 0;
+    padding: 10px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.report-container .table-actions .buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.report-container .table-actions .subtitle {
+    font-size: large;
+    font-weight: bold;
+    color: darkblue;
+    margin: 0;
+}
+
+/* ========== Scrollable Table Area ========== */
+.report-container .table-container {
+    flex-grow: 1;
+    overflow-x: auto;                /* allow horizontal scroll on mobile */
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    -webkit-overflow-scrolling: touch; /* iOS momentum scrolling */
+}
+
+/* ========== Table Styling ========== */
+.report-container table {
+    border-collapse: collapse;
+    font-size: 16px;
+    text-align: left;
+    width: max-content;        /* Allow table to be wider than container */
+    min-width: 100%;
+    white-space: nowrap;
+}
+
+.report-container th,
+.report-container td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    white-space: nowrap;
+    min-width: 120px;
+}
+
+.report-container tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.report-container tr:hover {
+    background-color: #f2eb9c;
+}
+
+/* Sticky table header */
+.report-container thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f4f4f4;
+    z-index: 10;
+    border-bottom: 2px solid #ccc;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure tbody rows appear below the header */
+.report-container tbody tr {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== Optional: Foldable UI ========== */
+.foldable-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    background-color: #f4f4f4;
+    width: 100%;
+}
+
+.foldable-line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #ccc;
+}
+
+#toggle-fold {
+    background-color: #0074D9;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#toggle-fold span {
+    position: relative;
+    top: -1px;
+}
+
+#toggle-fold:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+}
+
+.foldable-container {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-in-out;
+}
+
+.foldable-container.expanded {
+    max-height: 500px;
+    overflow: visible;
+}
+
+/* ========== Responsive: Mobile Tweaks ========== */
+@media (max-width: 768px) {
+    .report-container {
+        padding: 5px;
+    }
+
+    .report-container .table-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .report-container .table-actions .subtitle {
+        font-size: medium;
+    }
+
+    .report-container .table-actions .buttons {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .report-container table {
+        font-size: 14px;
+    }
+
+    .report-container th,
+    .report-container td {
+        padding: 8px;
+        min-width: 90px;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-container thead th {
+        font-size: 13px;
+        padding: 6px;
+    }
+
+    #toggle-fold {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "license": "GPL-2.0-or-later",
+    "name": "skibacs/core",
+    "description": "Shared PHP base classes for skibacs Gravity Forms plugins.",
+    "type": "library",
+    "require-dev": {
+        "phpcompatibility/php-compatibility": "dev-develop",
+        "dealerdirect/phpcodesniffer-composer-installer": "*"
+    },
+    "scripts": {
+        "test:compat": "vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 8.3 -sp php/",
+        "test:reports": "php tests/report-registry-test.php"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
