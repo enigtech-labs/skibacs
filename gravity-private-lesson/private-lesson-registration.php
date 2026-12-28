@@ -2,7 +2,7 @@
 /*
 Plugin Name: Gravity Forms - Private Lesson Registration
 Description: Customizations for private lesson registration, payment, and cancellation using Gravity Forms.
-Version: 1.10.0
+Version: 1.11.0
 Author: Alvin Yang
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

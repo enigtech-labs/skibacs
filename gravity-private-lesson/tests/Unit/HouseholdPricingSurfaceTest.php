@@ -535,6 +535,6 @@ class HouseholdPricingSurfaceTest extends TestCase
             preg_match_all('/^\s*(?:\*\s*)?Version:\s*(\S+)\s*$/m', $header, $matches),
             'Exactly one canonical Version header'
         );
-        $this->assertSame(['1.10.0'], $matches[1], 'Update this together with the plugin version.');
+        $this->assertSame(['1.11.0'], $matches[1], 'Update this together with the plugin version.');
     }
 }
