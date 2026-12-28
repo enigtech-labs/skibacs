@@ -42,4 +42,12 @@ return [
         'slug'          => 'view_log',
         'empty_message' => 'No log data found.',
     ],
+    'parking_lot' => [
+        'class'         => ParkingLotReport::class,
+        'title'         => 'Parking Lot Report',
+        'button_title'  => 'Parking Lot',
+        'file'          => 'parking-lot.php',
+        'slug'          => 'parking_lot',
+        'empty_message' => 'No parking records found.',
+    ],
 ];
