@@ -2,7 +2,7 @@
 /*
 Plugin Name: Gravity Forms - Lodge Booking
 Description: Customizations for lodge booking, payment, and cancellation using Gravity Forms.
-Version: 1.1.0
+Version: 1.2.0
 Author: Alvin Yang
 License:     GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
