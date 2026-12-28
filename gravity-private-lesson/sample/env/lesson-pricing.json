@@ -1,0 +1,12 @@
+{
+    "pricing": {
+        "private_weekday_base": "100.00",
+        "private_weekend_base": "101.00",
+        "private_weekday_addl": "12.00",
+        "private_weekend_addl": "13.00",
+        "household_weekday_base": "104.00",
+        "household_weekend_base": "105.00",
+        "household_weekday_addl": "16.00",
+        "household_weekend_addl": "17.00"
+    }
+}

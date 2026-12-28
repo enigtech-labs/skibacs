@@ -1,0 +1,328 @@
+<?php
+/**
+ * Sample settings for building and testing. All IDs, links and prices are
+ * invented. script/build.sh copies this file to build/env/config.php.
+ */
+
+// Prevent direct access to the file
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+return [
+    // General Group Lesson Registration form
+    'group-lesson-registration' => [
+        'default_form_id' => 21,
+        'finger_print' => 'general-group-lesson-registration',
+        'dev_mode' => true,
+
+        'role_attributes' => [
+            'pmpro_role_1' => ['pricing_tier' => 'member', 'max_group_size' => 1],
+            'pmpro_role_2' => ['pricing_tier' => 'member', 'max_group_size' => 1],
+            'pmpro_role_3' => ['pricing_tier' => 'member', 'max_group_size' => 6],
+            'pmpro_role_4' => ['pricing_tier' => 'member', 'max_group_size' => 6],
+            'pmpro_role_5' => ['pricing_tier' => 'member', 'max_group_size' => 2],
+            'pmpro_role_6' => ['pricing_tier' => 'member', 'max_group_size' => 2],
+            'pmpro_role_7' => ['pricing_tier' => 'guest', 'max_group_size' => 4],
+            'pmpro_role_8' => ['pricing_tier' => 'instructor', 'max_group_size' => 6],
+            'administrator' => ['pricing_tier' => 'instructor', 'max_group_size' => 6],
+        ],
+
+        'default_pricing' => [
+            'adult' => [
+                'id' => 3,
+                'label' => 'Adult Group Lesson',
+                'choices' => [
+                    'Alpine Skiing - Boomers - Wednesday 9:30 AM' => [
+                        'label' => 'Alpine Skiing - Boomers - Wednesday 9:30 AM',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Wednesday Morning',
+                    ],
+                    'Alpine Skiing - Thursday Nights' => [
+                        'label' => 'Alpine Skiing - Thursday Nights',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Thursday Night',
+                    ],
+                    'Alpine Skiing - Friday Nights - Level 1 to 5' => [
+                        'label' => 'Alpine Skiing - Friday Nights - Level 1 to 5',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Friday Night',
+                    ],
+                    'Alpine Skiing - Saturday Mornings' => [
+                        'label' => 'Alpine Skiing - Saturday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Saturday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Mornings' => [
+                        'label' => 'Alpine Skiing - Sunday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Afternoon  - Level 1 Only' => [
+                        'label' => 'Alpine Skiing - Sunday Afternoon  - Level 1 to 3',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Afternoon',
+                    ],
+                    'Snowboarding - Thursday Nights' => [
+                        'label' => 'Snowboarding - Thursday Nights',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Thursday Night',
+                    ],
+                    'Snowboarding - Friday Nights - Level 1 to 4' => [
+                        'label' => 'Snowboarding - Friday Nights - Level 1 to 4',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Friday Night',
+                    ],
+                    'Snowboarding - Saturday Mornings' => [
+                        'label' => 'Snowboarding - Saturday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Saturday Morning',
+                    ],
+                    'WaitList' => [
+                        'label' => 'WaitList',
+                        'member' => 0.00,
+                        'instructor' => 0.00,
+                        'guest' => 0.00,
+                        'guest_instructor' => 0.00,
+                        'limit' => 10,
+                        'time_slot' => 'Any',
+                    ],
+                ],
+            ],
+
+            'youth' => [
+                'id' => 106,
+                'label' => 'Youth Group Lesson',
+                'choices' => [
+                    'Alpine Skiing - Friday Nights' => [
+                        'label' => 'Alpine Skiing - Friday Nights',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Friday Night',
+                    ],
+                    'Alpine Skiing - Saturday Mornings' => [
+                        'label' => 'Alpine Skiing - Saturday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Saturday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Mornings' => [
+                        'label' => 'Alpine Skiing - Sunday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Afternoons' => [
+                        'label' => 'Alpine Skiing - Sunday Afternoons',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Afternoon',
+                    ],
+                    'Snowboarding - Friday Night' => [
+                        'label' => 'Snowboarding - Friday Night',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Friday Night',
+                    ],
+                    'Snowboarding - Saturday Mornings' => [
+                        'label' => 'Snowboarding - Saturday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Saturday Morning',
+                    ],
+                    'Snowboarding - Sunday Mornings' => [
+                        'label' => 'Snowboarding - Sunday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Morning',
+                    ],
+                    'Snowboarding - Sunday Afternoon - Level 1 Only' => [
+                        'label' => 'Snowboarding - Sunday Afternoon - Level 1 Only',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Afternoon',
+                    ],
+                    'Waitlist' => [
+                        'label' => 'Waitlist',
+                        'member' => 0.00,
+                        'instructor' => 0.00,
+                        'guest' => 0.00,
+                        'guest_instructor' => 0.00,
+                        'limit' => 10,
+                        'time_slot' => 'Any',
+                    ],
+                ],
+            ],
+
+            'jetsters' => [
+                'id' => 107,
+                'label' => 'Jetsters Group Lesson',
+                'choices' => [
+                    'Alpine Skiing - Friday Nights' => [
+                        'label' => 'Alpine Skiing - Friday Nights',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Friday Night',
+                    ],
+                    'Alpine Skiing - Saturday Mornings' => [
+                        'label' => 'Alpine Skiing - Saturday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Saturday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Mornings' => [
+                        'label' => 'Alpine Skiing - Sunday Mornings',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Morning',
+                    ],
+                    'Alpine Skiing - Sunday Afternoons' => [
+                        'label' => 'Alpine Skiing - Sunday Afternoons',
+                        'member' => 100.00,
+                        'instructor' => 50.00,
+                        'guest' => 150.00,
+                        'guest_instructor' => 75.00,
+                        'limit' => 10,
+                        'time_slot' => 'Sunday Afternoon',
+                    ],
+                    'Waitlist' => [
+                        'label' => 'Waitlist',
+                        'member' => 0.00,
+                        'instructor' => 0.00,
+                        'guest' => 0.00,
+                        'guest_instructor' => 0.00,
+                        'limit' => 10,
+                        'time_slot' => 'Any',
+                    ],
+                ],
+            ],
+        ],
+
+    ],
+
+    'registration' => [
+        'list_fields' => ['id', 'date_created', 'member_name', 'lesson', 'num_people', 'total'],
+        'view_fields' => [
+            // Member-level
+            'id', 'date_created', 'transaction_id',
+            'member_name', 'email', 'contact_phone',
+            'membership_type', 'instructor_role', 'referred_by',
+            // Student 1
+            'student_name_1', 'age_group', 'birth_date', 'student_age',
+            'adult_group_lesson', 'youth_group_lesson', 'jetsters_group_lesson',
+            'group_lesson_admin_override',
+            'lesson_phone', 'lesson_phone_type',
+            'ability_level', 'level_assess', 'lesson_length', 'lesson_section',
+            'guardian_name', 'comments', 'signature',
+            // Student 2
+            'student_name_2', 'age_group_2', 'birth_date_2', 'student_age_2',
+            'adult_group_lesson_2', 'youth_group_lesson_2', 'jetsters_group_lesson_2',
+            'group_lesson_admin_override_2',
+            'lesson_phone_2', 'lesson_phone_type_2',
+            'ability_level_2', 'level_assess_2', 'lesson_length_2', 'lesson_section_2',
+            'guardian_name_2', 'comments_2', 'signature_2',
+            // Student 3
+            'student_name_3', 'age_group_3', 'birth_date_3', 'student_age_3',
+            'adult_group_lesson_3', 'youth_group_lesson_3', 'jetsters_group_lesson_3',
+            'group_lesson_admin_override_3',
+            'lesson_phone_3', 'lesson_phone_type_3',
+            'ability_level_3', 'level_assess_3', 'lesson_length_3', 'lesson_section_3',
+            'guardian_name_3', 'comments_3', 'signature_3',
+            // Student 4
+            'student_name_4', 'age_group_4', 'birth_date_4', 'student_age_4',
+            'adult_group_lesson_4', 'youth_group_lesson_4', 'jetsters_group_lesson_4',
+            'group_lesson_admin_override_4',
+            'lesson_phone_4', 'lesson_phone_type_4',
+            'ability_level_4', 'level_assess_4', 'lesson_length_4', 'lesson_section_4',
+            'guardian_name_4', 'comments_4', 'signature_4',
+            // Student 5
+            'student_name_5', 'age_group_5', 'birth_date_5', 'student_age_5',
+            'adult_group_lesson_5', 'youth_group_lesson_5', 'jetsters_group_lesson_5',
+            'group_lesson_admin_override_5',
+            'lesson_phone_5', 'lesson_phone_type_5',
+            'ability_level_5', 'level_assess_5', 'lesson_length_5', 'lesson_section_5',
+            'guardian_name_5', 'comments_5', 'signature_5',
+            // Student 6
+            'student_name_6', 'age_group_6', 'birth_date_6', 'student_age_6',
+            'adult_group_lesson_6', 'youth_group_lesson_6', 'jetsters_group_lesson_6',
+            'group_lesson_admin_override_6',
+            'lesson_phone_6', 'lesson_phone_type_6',
+            'ability_level_6', 'level_assess_6', 'lesson_length_6', 'lesson_section_6',
+            'guardian_name_6', 'comments_6', 'signature_6',
+            // Payment
+            'coupon', 'total', 'payment',
+            // Notes
+            'notes',
+        ],
+        'edit_fields' => [],
+    ],
+];

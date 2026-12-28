@@ -1,0 +1,20 @@
+{
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "ext-dom": "*",
+        "humbug/php-scoper": "^0.18.7",
+        "phpunit/phpunit": "^9.6",
+        "brain/monkey": "^2.6",
+        "yoast/phpunit-polyfills": "^1.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test:coverage": "vendor/bin/phpunit --coverage-text",
+        "test:wp": "vendor/bin/phpunit -c phpunit.integration.xml.dist"
+    }
+}

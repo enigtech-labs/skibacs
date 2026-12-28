@@ -1,0 +1,181 @@
+@media screen and (min-width: 783px) {
+    .wp-core-ui .core-report-filters select,
+    .wp-core-ui .core-report-filters input[type="date"],
+    .wp-core-ui .core-report-filters .button,
+    .wp-core-ui .core-report-actions .button,
+    .wp-core-ui .core-report-pagination .button {
+        box-sizing: border-box;
+        height: 28px;
+        min-height: 28px;
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: 26px;
+        vertical-align: middle;
+    }
+
+    .core-report-delivery .button,
+    .core-report-pagination .button {
+        min-width: 32px;
+    }
+}
+
+.core-report-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.core-report-header h1 {
+    margin: 0;
+}
+
+.core-report-header .core-report-delivery {
+    flex-wrap: nowrap;
+    margin: 0 0 0 auto;
+}
+
+.core-report-delivery .button,
+.core-report-pagination .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 16px;
+}
+
+@media screen and (max-width: 782px) {
+    .core-report-delivery .button,
+    .core-report-pagination .button {
+        min-width: 40px;
+    }
+}
+
+.core-report-filters {
+    margin-bottom: 6px;
+}
+
+.core-report-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 10px 0;
+    color: #50575e;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.core-report-page-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.core-report-page {
+    color: #1d2327;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.core-report-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.core-report-table-wrap #report-table {
+    border: 1px solid #c3c4c7;
+    border-spacing: 0;
+}
+
+.core-report-table-wrap #report-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px;
+    border: 0;
+    border-bottom: 2px solid #ccc;
+    background-color: #f4f4f4;
+    color: #3c434a;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.core-report-table-wrap #report-table tbody td {
+    border: 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.core-report-table-wrap #report-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+@media screen {
+    .core-report-table-wrap #report-table tbody tr:hover,
+    .core-report-table-wrap #report-table tbody tr:hover td {
+        background-color: #f2eb9c;
+    }
+}
+
+.core-report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.core-report-extra {
+    max-width: 32rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    #wpadminbar,
+    #adminmenumain,
+    #wpfooter,
+    #screen-meta,
+    #screen-meta-links,
+    #wpbody-content .notice,
+    #wpbody-content .update-nag,
+    .core-report-header,
+    .core-report-actions,
+    .core-report-filters,
+    .core-report-pagination .button,
+    .nav-tab-wrapper {
+        display: none !important;
+    }
+
+    html.wp-toolbar {
+        padding-top: 0;
+    }
+
+    #wpcontent,
+    #wpfooter {
+        margin-left: 0;
+    }
+
+    #wpcontent {
+        padding-left: 0;
+    }
+
+    #wpbody-content {
+        padding-bottom: 0;
+    }
+
+    #wpbody-content > .wrap {
+        margin: 0;
+    }
+
+    .core-report-table-wrap {
+        overflow: visible;
+    }
+
+    .core-report-table-wrap #report-table thead th {
+        position: static;
+    }
+}

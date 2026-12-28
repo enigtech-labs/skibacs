@@ -1,0 +1,27 @@
+{
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "humbug/php-scoper": "^0.18.7",
+        "phpunit/phpunit": "^9.6",
+        "brain/monkey": "^2.6",
+        "yoast/phpunit-polyfills": "^1.1",
+        "phpcompatibility/php-compatibility": "dev-develop",
+        "dealerdirect/phpcodesniffer-composer-installer": "*"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test:coverage": "vendor/bin/phpunit --coverage-text",
+        "test:wp": "vendor/bin/phpunit -c phpunit.integration.xml.dist",
+        "test:compat": "vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 8.3 -sp include/ lib/"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

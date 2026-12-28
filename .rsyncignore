@@ -1,0 +1,19 @@
+.gitignore
+.archive/
+.tool/
+_archived
+vendor/
+script/
+deploy/
+sample/
+# conf/ is retired. Kept as a guard, so that an old one is never uploaded and
+# one on a site is not touched.
+conf/
+doc/
+build/test-runtime/
+build/coverage/
+lib/core
+composer.*
+scoper.inc.php
+
+
