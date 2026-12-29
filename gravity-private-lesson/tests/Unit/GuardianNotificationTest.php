@@ -132,7 +132,6 @@ class GuardianNotificationTest extends TestCase
         $bcc = explode(',', $result['bcc']);
         sort($bcc);
         $this->assertSame(['aunt@example.com', 'uncle@example.com'], $bcc);
-        $this->assertArrayNotHasKey('_skibacs_skip', $result);
     }
 
     public function test_skips_guardian_email_equal_to_contact_case_insensitive(): void
@@ -192,7 +191,7 @@ class GuardianNotificationTest extends TestCase
         $this->assertSame(['dad@example.com', 'mom@example.com'], $bcc);
     }
 
-    public function test_marks_for_skip_when_no_guardians_remain(): void
+    public function test_has_no_recipient_when_no_guardians_remain(): void
     {
         $this->bindFields($this->defaultFieldMap());
 
@@ -205,11 +204,11 @@ class GuardianNotificationTest extends TestCase
 
         $result = $this->expand($entry);
 
-        $this->assertTrue($result['_skibacs_skip']);
-        $this->assertArrayNotHasKey('bcc', $result);
+        $this->assertSame('', $result['to']);
+        $this->assertSame('', $result['bcc']);
     }
 
-    public function test_marks_for_skip_when_only_guardian_equals_contact(): void
+    public function test_has_no_recipient_when_only_guardian_equals_contact(): void
     {
         $this->bindFields($this->defaultFieldMap());
 
@@ -222,7 +221,8 @@ class GuardianNotificationTest extends TestCase
 
         $result = $this->expand($entry);
 
-        $this->assertTrue($result['_skibacs_skip']);
+        $this->assertSame('', $result['to']);
+        $this->assertSame('', $result['bcc']);
     }
 
     public function test_drops_invalid_guardian_emails(): void
@@ -298,7 +298,6 @@ class GuardianNotificationTest extends TestCase
 
         $this->assertSame('admin@example.org', $result['to']);
         $this->assertArrayNotHasKey('bcc', $result);
-        $this->assertArrayNotHasKey('_skibacs_skip', $result);
     }
 
     public function test_handle_notification_expands_matching_notification(): void
@@ -308,7 +307,10 @@ class GuardianNotificationTest extends TestCase
         $notification = [
             'name' => 'Other Guardian Request for Signed Waiver',
             'from' => 'noreply@example.org',
-            'to'   => '{Guardian Email:100}',
+            'toType'  => 'field',
+            'toField' => '100',
+            'to'      => '100',
+            'bcc'     => '{{Email}}',
         ];
         $entry = [
             '2'   => 'parent@example.com',
@@ -319,6 +321,9 @@ class GuardianNotificationTest extends TestCase
 
         $result = $this->sut->handle_notification($notification, ['fields' => []], $entry);
 
+        // Gravity Forms sends to the form field, not to "to", while toType is "field".
+        $this->assertSame('email', $result['toType']);
+        $this->assertSame('', $result['toField']);
         $this->assertSame('noreply@example.org', $result['to']);
         $bcc = explode(',', $result['bcc']);
         sort($bcc);
@@ -329,25 +334,43 @@ class GuardianNotificationTest extends TestCase
     // handle_disable_notification
     // ------------------------------------------------------------------
 
-    public function test_handle_disable_notification_returns_true_when_flagged(): void
+    // Gravity Forms runs this filter before gform_notification, so it gets the
+    // notification as stored, without anything handle_notification() adds.
+
+    private function disable(array $entry, string $name = 'Other Guardian Request for Signed Waiver', bool $is_disabled = false): bool
     {
-        $result = $this->sut->handle_disable_notification(
-            false,
-            ['_skibacs_skip' => true, 'name' => 'Other Guardian Request for Signed Waiver'],
+        $this->bindFields($this->defaultFieldMap());
+
+        return $this->sut->handle_disable_notification(
+            $is_disabled,
+            ['name' => $name, 'toType' => 'field', 'toField' => '100', 'to' => '100'],
             ['id' => 1],
-            ['id' => 99]
+            $entry
         );
-        $this->assertTrue($result);
     }
 
-    public function test_handle_disable_notification_passthrough_when_not_flagged(): void
+    public function test_disabled_when_registrant_is_the_only_guardian(): void
     {
-        $result = $this->sut->handle_disable_notification(
-            false,
-            ['name' => 'Admin Receipt'],
-            ['id' => 1],
-            ['id' => 99]
-        );
-        $this->assertFalse($result);
+        $this->assertTrue($this->disable(['2' => 'parent@example.com', '89' => 1, '100' => 'Parent@example.com']));
+    }
+
+    public function test_disabled_when_no_guardian_is_listed(): void
+    {
+        $this->assertTrue($this->disable(['2' => 'self@example.com', '89' => 1, '100' => '']));
+    }
+
+    public function test_not_disabled_when_another_guardian_is_listed(): void
+    {
+        $this->assertFalse($this->disable([
+            '2' => 'parent@example.com', '89' => 2, '100' => 'parent@example.com', '200' => 'aunt@example.com',
+        ]));
+    }
+
+    public function test_other_notifications_keep_their_disabled_state(): void
+    {
+        $entry = ['2' => 'self@example.com', '89' => 1, '100' => ''];
+
+        $this->assertFalse($this->disable($entry, 'Admin Receipt'));
+        $this->assertTrue($this->disable($entry, 'Admin Receipt', true));
     }
 }
