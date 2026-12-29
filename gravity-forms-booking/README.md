@@ -12,7 +12,7 @@ A WordPress plugin for managing winter and summer lodge room bookings, integrate
 - **Email Confirmations** — Automated confirmation emails with reservation details and placeholder substitution
 - **Door Code SMS** — SMS notifications to guests with door codes
 - **Admin Dashboard** — Settings cards for managing door codes, inventory, pricing, and room specs
-- **Reporting** — Lodge manager, reservation detail, room inventory, and Forest Service reports
+- **Reporting** — Lodge manager, reservation detail, room inventory, Forest Service, and parking lot reports; the parking lot report lists guest vehicles for a date range and downloads them as CSV or Excel
 
 ## Directory Structure
 
