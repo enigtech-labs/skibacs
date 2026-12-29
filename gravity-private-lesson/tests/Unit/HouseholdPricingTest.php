@@ -575,7 +575,7 @@ class HouseholdPricingTest extends TestCase
     {
         $header = file_get_contents(dirname(__DIR__, 2) . '/private-lesson-registration.php');
         $this->assertSame(1, preg_match_all('/^\s*(?:\*\s*)?Version:\s*(\S+)\s*$/m', $header, $matches));
-        $this->assertSame(['1.11.0'], $matches[1], 'Update this together with the plugin version.');
+        $this->assertSame(['1.11.1'], $matches[1], 'Update this together with the plugin version.');
     }
 
     public function test_explicit_adapter_prices_labels_preservation_and_idempotence(): void
