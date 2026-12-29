@@ -58,13 +58,13 @@ class GravityPrivateLessonRegistration extends GravityAbstract
         // form page, for example in the background or when it is resent.
         if ($this->form_id) {
             add_filter('gform_merge_tag_filter', [$this, 'handle_merge_tag'], 10, 4);
+            add_filter("gform_disable_notification_{$this->form_id}", [$this, 'handle_disable_notification'], 10, 4);
         }
     }
 
     protected function register_hooks(): void
     {
         parent::register_hooks();
-        add_filter("gform_disable_notification_{$this->form_id}", [$this, 'handle_disable_notification'], 10, 4);
     }
 
     protected function is_gravity_request()
@@ -128,9 +128,7 @@ class GravityPrivateLessonRegistration extends GravityAbstract
     {
         $notification = $this->replace_variables($notification, $form, $entry);
 
-        if (is_array($notification)
-            && isset($notification['name'])
-            && $notification['name'] === self::GUARDIAN_NOTIFICATION_NAME) {
+        if ($this->is_guardian_notification($notification)) {
             $notification = $this->expand_guardian_recipients($notification, $entry);
         }
 
@@ -138,32 +136,59 @@ class GravityPrivateLessonRegistration extends GravityAbstract
     }
 
     /**
-     * Companion to handle_notification(). Suppresses the guardian-waiver
-     * notification when expand_guardian_recipients() found no eligible
-     * recipients (registrant is the only guardian, or all guardian
-     * fields are blank / equal to the contact email).
+     * Suppress the guardian-waiver notification when no other guardian is
+     * listed (all guardian fields are blank or equal to the contact email).
+     *
+     * Gravity Forms runs this filter before gform_notification, with the
+     * notification as stored, so the entry must be checked here.
      */
     public function handle_disable_notification($is_disabled, $notification, $form, $entry)
     {
-        if (!empty($notification['_skibacs_skip'])) {
+        if ($this->is_guardian_notification($notification) && !$this->get_other_guardians($entry)) {
             return true;
         }
         return $is_disabled;
     }
 
+    private function is_guardian_notification($notification): bool
+    {
+        return is_array($notification)
+            && ($notification['name'] ?? '') === self::GUARDIAN_NOTIFICATION_NAME;
+    }
+
     /**
      * Replace the recipient configuration of the guardian-waiver
-     * notification with deduped guardian emails, excluding the
-     * registrant's contact email and any blanks/invalids.
+     * notification with the other guardians.
      *
      *  - to:  notification's configured From address (so guardians stay
      *         private from each other)
      *  - bcc: every unique, valid guardian email
      *
-     * If no guardians remain after filtering, tag the notification with
-     * `_skibacs_skip` so handle_disable_notification() can suppress it.
+     * Without other guardians there is no recipient. This matters when staff
+     * resend a notification, which skips handle_disable_notification().
      */
     private function expand_guardian_recipients(array $notification, $entry): array
+    {
+        $guardians = $this->get_other_guardians($entry);
+        $from = trim((string) ($notification['from'] ?? ''));
+
+        // Gravity Forms ignores "to" while toType is "field".
+        $notification['toType']  = 'email';
+        $notification['toField'] = '';
+        $notification['to']      = $guardians ? ($from !== '' ? $from : $guardians[0]) : '';
+        $notification['bcc']     = implode(',', $guardians);
+        unset($notification['routing']);
+
+        return $notification;
+    }
+
+    /**
+     * Unique, valid guardian emails of an entry, without the registrant's
+     * contact email.
+     *
+     * @return string[]
+     */
+    private function get_other_guardians($entry): array
     {
         $fc = $this->session->fields;
 
@@ -186,31 +211,16 @@ class GravityPrivateLessonRegistration extends GravityAbstract
                 continue;
             }
             $val = strtolower(trim((string) ($entry[(string) $fc->fid($sn)] ?? '')));
-            if ($val === '') {
+            if ($val === '' || $val === $contact) {
                 continue;
             }
             if (function_exists('is_email') && !is_email($val)) {
                 continue;
             }
-            if ($val === $contact) {
-                continue;
-            }
             $seen[$val] = true;
         }
 
-        $guardians = array_keys($seen);
-        if (empty($guardians)) {
-            $notification['_skibacs_skip'] = true;
-            return $notification;
-        }
-
-        $from = isset($notification['from']) ? trim((string) $notification['from']) : '';
-        $notification['to_type'] = 'email';
-        $notification['to']      = $from !== '' ? $from : $guardians[0];
-        $notification['bcc']     = implode(',', $guardians);
-        unset($notification['routing']);
-
-        return $notification;
+        return array_keys($seen);
     }
 
     // ============================================================================================
