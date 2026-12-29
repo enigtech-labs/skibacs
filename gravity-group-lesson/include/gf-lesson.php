@@ -19,13 +19,12 @@ class GravityLessonRegistration extends GravityAbstract
     public function __construct($session)
     {
         parent::__construct($session, 'group-lesson-registration');
-    }
 
-    protected function register_hooks(): void
-    {
-        parent::register_hooks();
-
-        // add_filter("gform_product_info_{$this->form_id}", [$this, 'update_product_info'], 10, 3);
+        // Registered for every request: a notification can be sent outside the
+        // form page, for example in the background or when it is resent.
+        if ($this->form_id) {
+            add_filter("gform_product_info_{$this->form_id}", [$this, 'handle_product_info'], 10, 1);
+        }
     }
 
     protected function is_gravity_request()
@@ -116,6 +115,38 @@ class GravityLessonRegistration extends GravityAbstract
         error_log('handle_notification');
         $notification = $this->replace_variables($notification, $form, $entry);
         return $notification;
+    }
+
+
+    /**
+     * Remove the price and the availability from the product names of an order.
+     *
+     * alter_product_label() adds them to the choices for the visitor of the form.
+     * In an order they can be out of date or belong to another pricing tier, and
+     * the order has its own price column. Prices and quantities are not changed.
+     */
+    public function handle_product_info($product_info)
+    {
+        if (!is_array($product_info) || !is_array($product_info['products'] ?? null)) {
+            return $product_info;
+        }
+
+        foreach ($product_info['products'] as $id => $product) {
+            if (is_string($product['name'] ?? null)) {
+                $product_info['products'][$id]['name'] = $this->strip_label_suffix($product['name']);
+            }
+        }
+
+        return $product_info;
+    }
+
+    /** Undo the suffix of alter_product_label(): " — $430.00 (5 left)". */
+    private function strip_label_suffix(string $label): string
+    {
+        $availability = '\((?:\d+ left|Sold Out|Max \d+)\)';
+        $pattern = '/(?:\s+—\s+\$\d+(?:\.\d{2})?(?:\s+' . $availability . ')?|\s+' . $availability . ')\s*$/u';
+
+        return preg_replace($pattern, '', $label) ?? $label;
     }
 
 
