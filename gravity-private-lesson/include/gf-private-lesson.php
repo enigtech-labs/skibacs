@@ -53,6 +53,12 @@ class GravityPrivateLessonRegistration extends GravityAbstract
     public function __construct($session)
     {
         parent::__construct($session, 'private-lesson-registration');
+
+        // Registered for every request: a notification can be sent outside the
+        // form page, for example in the background or when it is resent.
+        if ($this->form_id) {
+            add_filter('gform_merge_tag_filter', [$this, 'handle_merge_tag'], 10, 4);
+        }
     }
 
     protected function register_hooks(): void
@@ -697,6 +703,29 @@ class GravityPrivateLessonRegistration extends GravityAbstract
         }
 
         return is_array($snapshot) ? $snapshot : null;
+    }
+
+    /**
+     * Leave the availability out of lesson names in notifications and
+     * confirmations. It helps to choose a lesson in the form, but says nothing
+     * about a registration that has been made.
+     *
+     * Gravity Forms calls this filter for the fields of every form.
+     */
+    public function handle_merge_tag($value, $merge_tag, $modifier, $field)
+    {
+        if (!is_string($value) || !is_object($field)
+            || (int) ($field->formId ?? 0) !== (int) $this->form_id) {
+            return $value;
+        }
+
+        $short_name = $this->session->fields->sname((int) ($field->id ?? 0));
+        if (!in_array($short_name, self::LESSON_SELECTS, true)) {
+            return $value;
+        }
+
+        // The suffix that decorate_lesson_choices() adds.
+        return preg_replace('/ \((?:\d+ left|Sold Out)\)$/', '', $value) ?? $value;
     }
 
     /**
